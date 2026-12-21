@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 เข้าสู่ระบบห้องสมุด</title>
+    <link rel="stylesheet" href="./dist/output.css">
+</head>
+
+<body class="min-h-screen bg-[#E4007C] text-[#FFFFFF]">
+
+    <!-- Header -->
+    <header class="bg-[#D70060] p-5 flex items-center justify-between gap-3 shadow-md">
+        <h1 class="text-2xl font-bold">📚 เข้าสู่ระบบห้องสมุด</h1>
+        <button type="button" id="hoursBtn" class="border border-white rounded-full px-4 py-2 cursor-pointer hover:bg-[#E4007C]">
+            🕒 เวลาทำการ
+        </button>
+    </header>
+
+    <main class="min-h-[calc(100vh-80px)] flex items-center justify-center p-4">
+
+        <div class="bg-[#D70060] p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center">
+
+            <!-- กดที่นกฮูกเพื่อสุ่มคำทักทาย -->
+            <button type="button" id="owlBtn" class="text-6xl cursor-pointer hover:scale-110 transition" aria-label="สุ่มคำทักทาย">🦉</button>
+            <h2 class="text-2xl font-bold mt-2">ยินดีต้อนรับ 💖</h2>
+            <p id="message" class="my-4 min-h-12" aria-live="polite">กดน้องนกฮูกได้นะ ✨</p>
+
+            <form id="loginForm">
+                <input id="username" type="text" placeholder="👤 ชื่อผู้ใช้"
+                    class="w-full mb-4 px-4 py-3 bg-white text-gray-900 rounded-lg focus:outline-none focus:ring-4 focus:ring-pink-300">
+
+                <input id="password" type="password" placeholder="🔒 รหัสผ่าน"
+                    class="w-full mb-3 px-4 py-3 bg-white text-gray-900 rounded-lg focus:outline-none focus:ring-4 focus:ring-pink-300">
+
+                <div class="flex justify-between mb-5 text-sm">
+                    <button type="button" id="showBtn" class="cursor-pointer hover:underline">👁️ แสดงรหัสผ่าน</button>
+                    <button type="button" id="forgotBtn" class="cursor-pointer hover:underline">🔑 ลืมรหัสผ่าน?</button>
+                </div>
+
+                <button type="submit" class="w-full bg-white text-[#D70060] font-bold py-3 rounded-lg cursor-pointer hover:bg-pink-100 transition">
+                    🚀 เข้าสู่ระบบ
+                </button>
+
+                <button type="reset" id="clearBtn" class="w-full mt-3 border border-white py-3 rounded-lg cursor-pointer hover:bg-[#E4007C]">
+                    🧹 ล้างข้อมูล
+                </button>
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+        const $ = (id) => document.getElementById(id);
+        const say = (text) => { $('message').textContent = text; };
+        const greetings = [
+            '📖 วันนี้อ่านเล่มไหนดีนะ',
+            '🌟 ขอให้เป็นวันที่ดีนะ',
+            '🤫 ในห้องสมุดเบาเสียงหน่อยน้า',
+            '🎉 ยิ่งอ่าน ยิ่งเก่ง!'
+        ];
+        let next = 0;
+
+        $('owlBtn').onclick = () => { say(greetings[next]); next = (next + 1) % greetings.length; };
+        $('hoursBtn').onclick = () => say('🕒 จันทร์–ศุกร์ 08.00–17.00 น. (ตัวอย่าง)');
+        $('forgotBtn').onclick = () => say('💌 กรุณาติดต่อเจ้าหน้าที่ห้องสมุด');
+        $('clearBtn').onclick = () => {
+            $('password').type = 'password';
+            $('showBtn').textContent = '👁️ แสดงรหัสผ่าน';
+            say('🧹 ล้างเรียบร้อยแล้ว');
+        };
+
+        $('showBtn').onclick = () => {
+            const hidden = $('password').type === 'password';
+            $('password').type = hidden ? 'text' : 'password';
+            $('showBtn').textContent = hidden ? '🙈 ซ่อนรหัสผ่าน' : '👁️ แสดงรหัสผ่าน';
+        };
+
+        // ตัวอย่างเท่านั้น ยังไม่ได้ตรวจสอบบัญชีจริง
+        $('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            const name = $('username').value.trim();
+            if (!name || !$('password').value) {
+                say('⚠️ กรอกชื่อผู้ใช้และรหัสผ่านให้ครบก่อนนะ');
+                return;
+            }
+            say('✅ สวัสดีคุณ ' + name + ' (หน้าตัวอย่าง)');
+        };
+    </script>
+
+</body>
+</html>
